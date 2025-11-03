@@ -7,9 +7,12 @@ public class Main {
 
         Product[] products = {product1, product2};
         Order order1 = new Order("Алексей", products);
+        Order order2 = new Order("Олег", products);
 
         System.out.println(product2.equals(product1));
         System.out.println(order1.toString());
+
+        System.out.println(order1.equals(order2));
 
     }
 }

@@ -16,13 +16,35 @@ public class Order {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) {
+    public boolean equals(Object obj) {
+        if (this == obj) {          // Быстрая проверка на сам объект
             return true;
-        } if (o == null || getClass() != o.getClass()) {
+        }
+        if (obj == null || getClass() != obj.getClass()) {   // Проверка типа объекта
             return false;
         }
-        Order order = (Order) o;
-        return customer.equals(order.customer) && Objects.equals(basket, order.basket);
+        Order other = (Order) obj;
+        // Проверяем поле customer
+        if (!customer.equals(other.customer)) {
+            return false;
+        }
+        // Проверка корзины на null
+        if ((basket == null && other.basket != null)
+                || (other.basket == null && basket != null)) {
+            return false;
+        }
+        // Если оба массива null, считаем их равными
+        if (basket == null && other.basket == null) {
+            return true;
+        }
+        if (basket.length != other.basket.length) {
+            return false;
+        }
+        for (int i = 0; i < basket.length; i++) {
+            if (!Objects.equals(basket[i], other.basket[i])) {
+                return false;
+            }
+        }
+        return true;
     }
 }
