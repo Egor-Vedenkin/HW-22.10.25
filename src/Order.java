@@ -23,6 +23,6 @@ public class Order {
             return false;
         }
         Order order = (Order) o;
-        return customer == order.customer && Objects.equals(basket, order.basket);
+        return customer.equals(order.customer) && Objects.equals(basket, order.basket);
     }
 }
